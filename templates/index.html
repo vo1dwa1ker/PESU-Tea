@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PESU Tea 🍵</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --background-color: #121212;
+            --card-color: #1e1e1e;
+            --border-color: #333;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --header-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            /* ✨ SUBTLE GRADIENT to add depth */
+            background-image: radial-gradient(circle at top, #212121, #121212);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            width: 100%;
+            max-width: 680px;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 2.75rem;
+            color: var(--header-color);
+            margin: 0;
+        }
+        
+        /* ✨ HEADER SUBTITLE for more context */
+        header p {
+            margin: 0.5rem 0 0 0;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        #feed {
+            width: 100%;
+            max-width: 680px;
+            display: grid;
+            gap: 1.25rem;
+        }
+        
+        /* ✨ FADE-IN ANIMATION for loading posts */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .post {
+            background-color: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease-in-out;
+            
+            /* ✨ FLEXBOX for better card layout */
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            
+            /* ✨ APPLYING THE ANIMATION */
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+        }
+
+        /* ✨ AVATAR ICON style */
+        .avatar {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.5;
+        }
+
+        .post p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: 400;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PESU Tea 🍵</h1>
+        <p>The official anonymous confessions page.</p>
+    </header>
+
+    <main id="feed">
+        </main>
+
+    <script>
+        const postFeed = document.getElementById('feed');
+        const publicPostIds = [8, 7, 6, 5, 4, 3, 2, 1];
+
+        async function loadPost(postId) {
+            const response = await fetch(`/api/get_post/${postId}`);
+            const data = await response.json();
+
+            if (data && data.text) {
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                
+                // ✨ CREATE AVATAR element
+                const avatarElement = document.createElement('div');
+                avatarElement.className = 'avatar';
+                avatarElement.textContent = '👤'; // Anonymous user icon
+
+                const textElement = document.createElement('p');
+                textElement.textContent = `"${data.text}"`;
+                
+                // ✨ ASSEMBLE the new card structure
+                postElement.appendChild(avatarElement);
+                postElement.appendChild(textElement);
+                postFeed.appendChild(postElement);
+            }
+        }
+
+        publicPostIds.forEach(id => loadPost(id));
+    </script>
+
+</body>
+</html>
