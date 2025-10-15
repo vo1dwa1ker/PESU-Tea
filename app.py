@@ -5,12 +5,12 @@ app = Flask(__name__)
 # --- The Data ---
 # ADDED MORE POSTS to make the feed look fuller.
 confessions = {
-    '8': {'id': 8, 'text': 'My capstone project is just a collection of Stack Overflow answers.'},
+    '8': {'id': 8, 'text': 'My capstone project is just a collection of Gemini Pro answers.'},
     '7': {'id': 7, 'text': 'I have no idea what a pointer is and at this point I\'m too afraid to ask.'},
-    '6': {'id': 6, 'text': 'I tell people I use Linux but I just run Ubuntu in a VM.'},
-    '5': {'id': 5, 'text': 'My code only runs on the night before the deadline. It\'s a feature.'},
-    '4': {'id': 4, 'text': 'I still use light mode in VS Code.'},
-    '3': {'id': 3, 'text': 'Spent more time centering a div than on the actual assignment.'},
+    '6': {'id': 6, 'text': 'I tell people I use Linux but I just run Ubuntu in a VM! :sob:'},
+    '5': {'id': 5, 'text': 'My code only runs on the night before the deadline. It\'s a feature tbh!'},
+    '4': {'id': 4, 'text': 'I still use light mode in VS Code :( '},
+    '3': {'id': 3, 'text': 'Spent more time procrastinating to make this question rather than actually working on something.'},
     '2': {'id': 2, 'text': 'Sometimes I git push --force.'},
     '1':  {'id': 1, 'text': 'The first public post! Exciting.'}
 }
